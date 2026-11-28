@@ -1,16 +1,20 @@
 import React, { useContext } from 'react'
 import { assets } from '../assets_admin/assets'
-import { AppContext } from '../context/AppContext'
+import { AdminContext } from '../context/AdminContext'
+import { DoctorContext } from '../context/DoctorContext'
 import { useNavigate } from 'react-router-dom'
 
 const Navbar = () => {
-  const { aToken, setAToken } = useContext(AppContext)
+  const { aToken, setAToken } = useContext(AdminContext)
+  const { dToken, setDToken } = useContext(DoctorContext)
   const navigate = useNavigate()
 
   const logout = () => {
     navigate('/')
     aToken && setAToken('')
     aToken && localStorage.removeItem('aToken')
+    dToken && setDToken('')
+    dToken && localStorage.removeItem('dToken')
   }
 
   return (
