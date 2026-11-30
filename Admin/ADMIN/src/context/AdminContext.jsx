@@ -6,6 +6,7 @@ import { toast } from 'react-toastify'
 export const AdminContext = createContext()
 
 const AdminContextProvider = (props) => {
+
   // Admin auth token initialized from persistent storage
   const [aToken, setAToken] = useState(localStorage.getItem('aToken') ? localStorage.getItem('aToken') : '')
   const [doctors, setDoctors] = useState([])
@@ -92,21 +93,10 @@ const AdminContextProvider = (props) => {
     }
   }, [aToken])
 
+
   // Context value exposed to admin panel consumers
   const value = {
-    aToken,
-    setAToken,
-    backendUrl,
-    doctors,
-    getAllDoctors,
-    changeAvailability,
-    changeAvailabilty: changeAvailability,
-    getAllAppointments,
-    appointments,
-    setAppointments,
-    cancelAppointment,
-    getDashData,
-    dashData
+    aToken, setAToken, backendUrl, doctors, getAllDoctors, changeAvailability, changeAvailabilty: changeAvailability, getAllAppointments, appointments, setAppointments, cancelAppointment, getDashData, dashData
   }
 
   return (

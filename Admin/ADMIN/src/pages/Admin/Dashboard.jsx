@@ -77,11 +77,11 @@ const Dashboard = () => {
                 {item.cancelled ? (
                   <p className='text-red-400 text-xs font-medium'>Cancelled</p>
                 ) : (
-                  <img 
-                    onClick={() => cancelAppointment(item._id)} 
-                    className='w-10 cursor-pointer' 
-                    src={assets.cancel_icon} 
-                    alt="Cancel appointment" 
+                  <img
+                    onClick={() => cancelAppointment(item._id)}
+                    className='w-10 cursor-pointer'
+                    src={assets.cancel_icon}
+                    alt="Cancel appointment"
                   />
                 )}
               </div>
