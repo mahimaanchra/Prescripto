@@ -1,9 +1,14 @@
 import React, { useContext, useEffect } from 'react'
 import { AdminContext } from '../../context/AdminContext'
 
+/**
+ * DoctorsList Component
+ * Displays a grid of registered doctors with their profile details and availability toggles.
+ */
 const DoctorsList = () => {
   const { doctors, aToken, getAllDoctors, changeAvailability } = useContext(AdminContext)
 
+  // Fetch doctors list when admin authentication token is available
   useEffect(() => {
     if (aToken) {
       getAllDoctors()
@@ -13,6 +18,8 @@ const DoctorsList = () => {
   return (
     <div className='m-5 max-h-[90vh] overflow-y-scroll'>
       <h1 className='text-lg font-medium'>All Doctors</h1>
+
+      {/* Doctors Grid Container */}
       <div className='w-full flex flex-wrap gap-4 pt-5 gap-y-6'>
         {
           doctors && doctors.map((item, index) => (
@@ -20,14 +27,19 @@ const DoctorsList = () => {
               className='border border-indigo-200 rounded-xl max-w-56 overflow-hidden cursor-pointer group'
               key={item._id || index}
             >
+              {/* Doctor Profile Picture */}
               <img
                 className='bg-indigo-50 group-hover:bg-primary transition-all duration-500 w-full object-cover'
                 src={item.image}
                 alt={item.name}
               />
+
+              {/* Doctor Details */}
               <div className='p-4'>
                 <p className='text-neutral-800 text-lg font-medium'>{item.name}</p>
                 <p className='text-zinc-600 text-sm'>{item.speciality}</p>
+
+                {/* Availability Toggle Checkbox */}
                 <div className='mt-2 flex items-center gap-1 text-sm'>
                   <input
                     type="checkbox"

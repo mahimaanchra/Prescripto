@@ -1,6 +1,8 @@
 import doctorModel from "../models/doctorModel.js"
 import bcrypt from "bcrypt"
 import jwt from "jsonwebtoken"
+
+// Controller to toggle a doctor's availability status
 const changeAvailability = async (req, res) => {
     try {
         const { docId } = req.body
@@ -12,6 +14,7 @@ const changeAvailability = async (req, res) => {
     }
 }
 
+// Controller to retrieve all public doctor profiles (excluding sensitive fields)
 const doctorList = async (req, res) => {
     try {
         const doctors = await doctorModel.find({}).select(['-password', '-email']);
@@ -21,21 +24,24 @@ const doctorList = async (req, res) => {
     }
 }
 
-//API for doctor login
+// Controller for doctor portal authentication
 const loginDoctor = async (req, res) => {
-
     try {
         const { email, password } = req.body
         const doctor = await doctorModel.findOne({ email })
+
+        // Check if doctor account exists
         if (!doctor) {
             return res.json({ success: false, message: "Doctor not found" })
         }
+
+        // Verify password hash
         const isMatch = await bcrypt.compare(password, doctor.password)
         if (isMatch) {
+            // Generate doctor JWT token
             const token = jwt.sign({ id: doctor._id }, process.env.JWT_SECRET)
             res.json({ success: true, token })
-        }
-        else {
+        } else {
             res.json({ success: false, message: "Invalid password" })
         }
     } catch (error) {
@@ -43,4 +49,5 @@ const loginDoctor = async (req, res) => {
         res.json({ success: false, message: error.message })
     }
 }
+
 export { changeAvailability, doctorList, loginDoctor }
