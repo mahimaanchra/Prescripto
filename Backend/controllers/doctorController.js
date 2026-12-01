@@ -1,6 +1,7 @@
 import doctorModel from "../models/doctorModel.js"
 import bcrypt from "bcrypt"
 import jwt from "jsonwebtoken"
+import appointmentModel from "../models/appointmentModel.js"
 
 // Controller to toggle a doctor's availability status
 const changeAvailability = async (req, res) => {
@@ -49,5 +50,17 @@ const loginDoctor = async (req, res) => {
         res.json({ success: false, message: error.message })
     }
 }
+//api to get doctor appointments for doctor panel
+const appointmentsDoctor = async (req, res) => {
+    try {
+        const { docId } = req.body;
 
-export { changeAvailability, doctorList, loginDoctor }
+        const appointments = await appointmentModel.find({ docId });
+        res.json({ success: true, appointments });
+    } catch (error) {
+        console.log(error)
+        res.json({ success: false, message: error.message })
+    }
+}
+
+export { changeAvailability, doctorList, loginDoctor, appointmentsDoctor }
