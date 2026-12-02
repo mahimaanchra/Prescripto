@@ -1,5 +1,6 @@
 import { createContext, useState } from "react";
-
+import { toast } from "react-toastify";
+import axios from "axios";
 // Context for managing Doctor authentication state and portal data
 export const DoctorContext = createContext()
 
@@ -9,12 +10,34 @@ const DoctorContextProvider = (props) => {
 
   // Doctor auth token initialized from persistent browser storage
   const [dToken, setDToken] = useState(localStorage.getItem('dToken') ? localStorage.getItem('dToken') : '')
+  const [appointments, setAppointments] = useState([])
+
+  const getAppointments = async () => {
+    try {
+
+      const { data } = await axios.get(backendUrl + '/api/doctor/appointments', { headers: { dToken } })
+      if (data.success) {
+        const reversedAppointments = [...data.appointments].reverse()
+        setAppointments(reversedAppointments)
+        console.log(reversedAppointments)
+      } else {
+        toast.error(data.message)
+      }
+
+    } catch (error) {
+      console.log(error)
+      toast.error(error.message)
+    }
+  }
 
   // Context value exposed to doctor portal components
   const value = {
     dToken,
     setDToken,
-    backendUrl
+    backendUrl,
+    appointments,
+    setAppointments,
+    getAppointments
   }
 
   return (
