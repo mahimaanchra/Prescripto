@@ -32,6 +32,40 @@ const DoctorContextProvider = (props) => {
     }
   }
 
+  const completeAppointment = async (appointmentId) => {
+    try {
+
+      const { data } = await axios.post(backendUrl + '/api/doctor/complete-appointment', { appointmentId }, { headers: { dToken } })
+      if (data.success) {
+        toast.success(data.message)
+        getAppointments()
+      } else {
+        toast.error(data.message)
+      }
+
+    } catch (error) {
+      console.log(error)
+      toast.error(error.message)
+    }
+  }
+
+  const cancelAppointment = async (appointmentId) => {
+    try {
+
+      const { data } = await axios.post(backendUrl + '/api/doctor/cancel-appointment', { appointmentId }, { headers: { dToken } })
+      if (data.success) {
+        toast.success(data.message)
+        getAppointments()
+      } else {
+        toast.error(data.message)
+      }
+
+    } catch (error) {
+      console.log(error)
+      toast.error(error.message)
+    }
+  }
+
   // Context value exposed to doctor portal components
   const value = {
     dToken,
@@ -39,7 +73,9 @@ const DoctorContextProvider = (props) => {
     backendUrl,
     appointments,
     setAppointments,
-    getAppointments
+    getAppointments,
+    completeAppointment,
+    cancelAppointment
   }
 
   return (
