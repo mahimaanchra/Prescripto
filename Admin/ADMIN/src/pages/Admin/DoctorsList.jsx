@@ -42,12 +42,14 @@ const DoctorsList = () => {
                 {/* Availability Toggle Checkbox */}
                 <div className='mt-2 flex items-center gap-1 text-sm'>
                   <input
+                    id={`doctor-available-${item._id || index}`}
+                    name={`available-${item._id || index}`}
                     type="checkbox"
                     checked={item.available}
                     onChange={() => changeAvailability(item._id)}
                     className='cursor-pointer'
                   />
-                  <p>Available</p>
+                  <label htmlFor={`doctor-available-${item._id || index}`} className='cursor-pointer'>Available</label>
                 </div>
               </div>
             </div>

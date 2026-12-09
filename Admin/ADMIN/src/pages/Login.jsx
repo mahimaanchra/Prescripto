@@ -61,8 +61,11 @@ const Login = () => {
 
         {/* Email input field */}
         <div className='w-full'>
-          <p>Email</p>
+          <label htmlFor='admin-login-email'>Email</label>
           <input
+            id='admin-login-email'
+            name='email'
+            autoComplete='email'
             onChange={(e) => setEmail(e.target.value)}
             value={email}
             className='border border-[#DADADA] rounded w-full p-2 mt-1'
@@ -73,8 +76,11 @@ const Login = () => {
 
         {/* Password input field */}
         <div className='w-full'>
-          <p>Password</p>
+          <label htmlFor='admin-login-password'>Password</label>
           <input
+            id='admin-login-password'
+            name='password'
+            autoComplete='current-password'
             onChange={(e) => setPassword(e.target.value)}
             value={password}
             className='border border-[#DADADA] rounded w-full p-2 mt-1'
