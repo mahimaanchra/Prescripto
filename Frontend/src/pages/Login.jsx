@@ -61,8 +61,11 @@ const Login = () => {
         {/* Conditionally show Full Name field only when state is 'Sign Up' */}
         {state === 'Sign Up' && (
           <div className='w-full'>
-            <p>Full Name</p>
+            <label htmlFor='login-name'>Full Name</label>
             <input
+              id='login-name'
+              name='name'
+              autoComplete='name'
               className='border border-zinc-300 rounded w-full p-2 mt-1'
               type='text'
               onChange={(e) => setName(e.target.value)}
@@ -73,8 +76,11 @@ const Login = () => {
         )}
 
         <div className='w-full'>
-          <p>Email</p>
+          <label htmlFor='login-email'>Email</label>
           <input
+            id='login-email'
+            name='email'
+            autoComplete='email'
             className='border border-zinc-300 rounded w-full p-2 mt-1'
             type='email'
             onChange={(e) => setEmail(e.target.value)}
@@ -84,8 +90,11 @@ const Login = () => {
         </div>
 
         <div className='w-full'>
-          <p>Password</p>
+          <label htmlFor='login-password'>Password</label>
           <input
+            id='login-password'
+            name='password'
+            autoComplete={state === 'Sign Up' ? 'new-password' : 'current-password'}
             className='border border-zinc-300 rounded w-full p-2 mt-1'
             type='password'
             onChange={(e) => setPassword(e.target.value)}

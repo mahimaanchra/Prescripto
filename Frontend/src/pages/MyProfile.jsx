@@ -48,13 +48,16 @@ const MyProfile = () => {
             <img className='w-36 rounded' src={image ? URL.createObjectURL(image) : userData.image} alt="" />
             <img className='absolute bottom-12 right-12 w-10 ' src={image ? '' : assets.upload_icon} alt="" />
           </div>
-          <input type="file" id='image' className='hidden' accept='image/*' onChange={(e) => setImage(e.target.files[0])} />
+          <input type="file" id='image' name='image' className='hidden' accept='image/*' onChange={(e) => setImage(e.target.files[0])} />
         </label> : <img className='w-36 rounded' src={userData.image} alt={userData.name} />
       }
       {/* Name Section */}
       {
         isEdit ? (
           <input
+            id='profile-name'
+            name='name'
+            autoComplete='name'
             className='bg-gray-100 text-3xl font-medium max-w-60 mt-4 p-1 rounded'
             type="text"
             value={userData.name}
@@ -78,6 +81,9 @@ const MyProfile = () => {
           {
             isEdit ? (
               <input
+                id='profile-phone'
+                name='phone'
+                autoComplete='tel'
                 className='bg-gray-100 max-w-52 p-1 rounded'
                 type="text"
                 value={userData.phone}
@@ -93,6 +99,9 @@ const MyProfile = () => {
             isEdit ? (
               <p>
                 <input
+                  id='profile-address-line1'
+                  name='addressLine1'
+                  autoComplete='address-line1'
                   className='bg-gray-100 p-1 rounded w-full mb-1'
                   type="text"
                   value={userData.address.line1}
@@ -100,6 +109,9 @@ const MyProfile = () => {
                 />
                 <br />
                 <input
+                  id='profile-address-line2'
+                  name='addressLine2'
+                  autoComplete='address-line2'
                   className='bg-gray-100 p-1 rounded w-full'
                   type="text"
                   value={userData.address.line2}
@@ -125,6 +137,8 @@ const MyProfile = () => {
           {
             isEdit ? (
               <select
+                id='profile-gender'
+                name='gender'
                 className='max-w-20 bg-gray-100 p-1 rounded'
                 value={userData.gender}
                 onChange={e => setUserData(prev => ({ ...prev, gender: e.target.value }))}
@@ -141,6 +155,9 @@ const MyProfile = () => {
           {
             isEdit ? (
               <input
+                id='profile-dob'
+                name='dob'
+                autoComplete='bday'
                 className='max-w-28 bg-gray-100 p-1 rounded'
                 type="date"
                 value={userData.dob}
