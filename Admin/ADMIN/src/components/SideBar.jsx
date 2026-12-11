@@ -2,7 +2,7 @@ import React, { useContext } from 'react'
 import { AdminContext } from '../context/AdminContext'
 import { DoctorContext } from '../context/DoctorContext'
 import { NavLink } from 'react-router-dom'
-import { assets } from '../assets_admin/assets'
+import { assets } from '../assets/assets_admin/assets'
 
 /**
  * SideBar Component

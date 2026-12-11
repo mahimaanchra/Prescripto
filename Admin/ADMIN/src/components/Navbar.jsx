@@ -1,5 +1,5 @@
 import React, { useContext } from 'react'
-import { assets } from '../assets_admin/assets'
+import { assets } from '../assets/assets_admin/assets'
 import { AdminContext } from '../context/AdminContext'
 import { DoctorContext } from '../context/DoctorContext'
 import { useNavigate } from 'react-router-dom'
@@ -30,11 +30,11 @@ const Navbar = () => {
     <div className='flex justify-between items-center px-4 sm:px-10 py-3 border-b bg-white'>
       <div className='flex items-center gap-2 text-xs'>
         {/* Brand logo navigates to home */}
-        <img 
-          className='w-36 sm:w-40 cursor-pointer' 
-          src={assets.admin_logo} 
-          alt="Prescripto Logo" 
-          onClick={() => navigate('/')} 
+        <img
+          className='w-36 sm:w-40 cursor-pointer'
+          src={assets.admin_logo}
+          alt="Prescripto Logo"
+          onClick={() => navigate('/')}
         />
         {/* Role badge indicating Admin or Doctor portal */}
         <p className='border px-2.5 py-0.5 rounded-full border-gray-500 text-gray-600'>
@@ -43,8 +43,8 @@ const Navbar = () => {
       </div>
 
       {/* Logout button */}
-      <button 
-        onClick={logout} 
+      <button
+        onClick={logout}
         className='bg-primary text-white text-sm px-10 py-2 rounded-full cursor-pointer hover:bg-opacity-90 transition-all'
       >
         Logout

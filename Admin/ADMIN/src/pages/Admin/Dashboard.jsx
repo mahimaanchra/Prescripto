@@ -1,6 +1,6 @@
 import React, { useContext, useEffect } from 'react'
 import { AdminContext } from '../../context/AdminContext'
-import { assets } from '../../assets_admin/assets'
+import { assets } from '../../assets/assets_admin/assets'
 import { AppContext } from '../../context/AppContext'
 
 /**
