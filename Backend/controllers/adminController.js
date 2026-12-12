@@ -35,6 +35,8 @@ const addDoctor = async (req, res) => {
         const hashedPassword = await bcrypt.hash(password, salt)
 
         // Upload image to Cloudinary
+        console.log('imageFile:', imageFile)
+        console.log('Cloudinary config at upload time:', cloudinary.config())
         const imageUpload = await cloudinary.uploader.upload(imageFile.path, { resource_type: "image" })
         const imageUrl = imageUpload.secure_url
 

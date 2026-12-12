@@ -1,8 +1,12 @@
 import multer from 'multer'
+import os from 'os'
 
 const storage = multer.diskStorage({
-    filename:function(req,file,callback){
-        callback(null,file.originalname)
+    destination: function(req, file, callback) {
+        callback(null, os.tmpdir())
+    },
+    filename: function(req, file, callback) {
+        callback(null, file.originalname)
     }
 })
 

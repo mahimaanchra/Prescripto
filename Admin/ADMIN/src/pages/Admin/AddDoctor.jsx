@@ -6,7 +6,7 @@ import axios from 'axios'
 
 // Add doctor form
 const AddDoctor = () => {
-  const [docImg, setDocImg] = useState(false)
+  const [docImg, setDocImg] = useState(null)
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -40,10 +40,10 @@ const AddDoctor = () => {
       formData.append('address', JSON.stringify({ line1: address1, line2: address2 }))
 
       // API call
-      const { data } = await axios.post(backendUrl + 'api/admin/add-doctor', formData, { headers: { aToken } })
+      const { data } = await axios.post(backendUrl + '/api/admin/add-doctor', formData, { headers: { aToken } })
       if (data.success) {
         toast.success(data.message)
-        setDocImg(false)
+        setDocImg(null)
         setName('')
         setEmail('')
         setPassword('')
@@ -53,6 +53,7 @@ const AddDoctor = () => {
         setAbout('')
         setFees('')
       } else {
+        console.log(data);
         toast.error(data.message)
       }
     } catch (error) {
@@ -60,7 +61,7 @@ const AddDoctor = () => {
     }
   }
   return (
-    <form className='m-5 w-full'>
+    <form onSubmit={onSubmitHandler} className='m-5 w-full'>
       <p className='mb-3 text-lg font-medium'>Add Doctor</p>
 
       <div className='bg-white px-8 py-8 border rounded w-full max-w-4xl max-h-[80vh] overflow-y-scroll'>
@@ -149,7 +150,7 @@ const AddDoctor = () => {
         </div>
 
         {/* Submit Button */}
-        <button onSubmit={onSubmitHandler} type='submit' className='bg-primary px-10 py-3 mt-4 text-white rounded-full cursor-pointer'>
+        <button type='submit' className='bg-primary px-10 py-3 mt-4 text-white rounded-full cursor-pointer'>
           Add doctor
         </button>
       </div>

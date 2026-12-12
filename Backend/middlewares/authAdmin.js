@@ -11,6 +11,7 @@ const authAdmin = async(req , res , next) => {
     if(token_decode !== process.env.ADMIN_EMAIL + process.env.ADMIN_PASSWORD){
       return  res.json({success:false, message:"Not authorized login again"})
     }
+    next()
   } catch (error) {
     console.log(error)
         return res.json({ success: false, message: error.message })
